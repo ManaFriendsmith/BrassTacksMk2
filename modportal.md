@@ -1,4 +1,4 @@
-# IMPORTANT NOTICE #
+# IMPORTANT COMPATIBILITY NOTICE #
 
 If you are looking for the 1.1 mod, look [here](https://mods.factorio.com/mod/BrassTacks).
 
@@ -56,7 +56,7 @@ Generally, things are a bit more expensive. Some of the recipe changes are eased
 
 ## Maximal Difficulty ##
 
-There are now more galvanized parts to make, with a dedicated electroplating machine to do it in.
+There are now more galvanized parts to make, with a dedicated electroplating machine to do it in and new intermediates (Loadbearing Lattices and Malleable Logarithmic Casings) to craft out of them.
 
 The affordances to make Space Age easier are undone, and there are now Spurving Bearings to mass produce on Vulcanus.
 

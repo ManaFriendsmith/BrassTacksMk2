@@ -235,7 +235,7 @@ rm.ReplaceIngredientProportional("fast-inserter", "iron-plate", "iron-gear-wheel
 if misc.difficulty > 1 then
     rm.ReplaceIngredientProportional("burner-inserter", "iron-plate", "linkages")
     rm.ReplaceIngredientProportional("inserter", "iron-plate", "linkages")
-    if difficulty == 2 and mods["IfNickelMk2"] then --gears quasi-represent motors when motors don't exist as an item
+    if misc.difficulty == 2 and mods["IfNickelMk2"] then --gears quasi-represent motors when motors don't exist as an item
         rm.RemoveIngredient("inserter", "iron-gear-wheel", 1)
     end
     rm.ReplaceIngredientProportional("long-handed-inserter", "iron-plate", "linkages")
@@ -285,7 +285,7 @@ else
         rm.ReplaceIngredientProportional("express-transport-belt", "iron-gear-wheel", "express-gearbox", 0.1)
         rm.ReplaceIngredientProportional("express-underground-belt", "iron-gear-wheel", "express-gearbox", 0.1)
         rm.ReplaceIngredientProportional("express-splitter", "iron-gear-wheel", "express-gearbox", 0.2)
-        if difficulty == 3 then
+        if misc.difficulty == 3 then
             tm.AddUnlock("tungsten-steel", "spurving-bearing")
             tm.ReplaceIngredientProportional("turbo-transport-belt", "tungsten-plate", "spurving-bearing", 0.4)
             tm.ReplaceIngredientProportional("turbo-underground-belt", "tungsten-plate", "spurving-bearing", 0.4)
@@ -347,7 +347,7 @@ if misc.difficulty == 3 then
     rm.AddIngredient("rail-chain-signal", "galvanized-panel", mods["ThemTharHillsMk2"] and 1 or 2)
 else
     rm.ReplaceIngredientProportional("rail-support", "steel-plate", "galvanized-steel-plate")
-    rm.ReplaceIngredientProportional("rail-ramp", "steel-plate", "galvanized-steel-plate")    
+    rm.ReplaceIngredientProportional("rail-ramp", "steel-plate", "galvanized-steel-plate")
     rm.ReplaceIngredientProportional("train-stop", "steel-plate", "galvanized-steel-plate")
 end
 
@@ -589,7 +589,7 @@ if misc.difficulty ~= 1 then
         end
     end
     if misc.difficulty == 3 then
-        
+
         if mods["IfNickelMk2"] then
             if misc.starting_planet ~= "vulcanus" then
                 rm.ReplaceIngredientProportional("high-pressure-valve", "pipe", "galvanized-tubing")

@@ -10,7 +10,7 @@ For these reasons and the simple fact that the mods are designed to be played fr
 
 Sort of but not really. I've made small changes across the board like reworking how the difficulty system works, adding a few new items, moving intermediates between difficulty levels or even between mods, removing items that were annoying, etc.
 
-In particular this version of the mod no longer has support for major overhaul mods.
+In particular this version of the mod no longer has support for many major overhaul mods.
 
 If you want to continue an old save in 2.0, the incredible [Ashier](https://mods.factorio.com/user/Ashier) has created a series of forks of my original 1.1 mods that are compatible with 2.0 (but NOT SPACE AGE) without changing the old recipe progression.
 

@@ -480,7 +480,7 @@ if misc.difficulty > 1 then
     rm.AddIngredient("solar-panel", "linkages", 4) --coordinated sun tracking
     rm.AddIngredient("steam-engine", "flywheel", 2)
 
-    rm.ReplaceIngredientProportional("nuclear-reactor", "steel-plate", "hardened-hull", 0.5)
+    rm.ReplaceIngredientProportional("nuclear-reactor", "steel-plate", "hardened-hull", 0.6)
     rm.ReplaceIngredientProportional("heat-exchanger", "steel-plate", "hardened-hull")
 end
 

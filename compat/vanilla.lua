@@ -285,12 +285,6 @@ else
         rm.ReplaceIngredientProportional("express-transport-belt", "iron-gear-wheel", "express-gearbox", 0.1)
         rm.ReplaceIngredientProportional("express-underground-belt", "iron-gear-wheel", "express-gearbox", 0.1)
         rm.ReplaceIngredientProportional("express-splitter", "iron-gear-wheel", "express-gearbox", 0.2)
-        if misc.difficulty == 3 then
-            tm.AddUnlock("tungsten-steel", "spurving-bearing")
-            tm.ReplaceIngredientProportional("turbo-transport-belt", "tungsten-plate", "spurving-bearing", 0.4)
-            tm.ReplaceIngredientProportional("turbo-underground-belt", "tungsten-plate", "spurving-bearing", 0.4)
-            tm.ReplaceIngredientProportional("turbo-splitter", "tungsten-plate", "spurving-bearing", 0.4)
-        end
     end
 
     tm.RemovePrerequisite("logistics-3", "lubricant")

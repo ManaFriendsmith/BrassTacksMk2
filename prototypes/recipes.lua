@@ -230,7 +230,7 @@ if tune_up_data then
     categories={"tuning-up"},
     count = 1,
     energy_required = 2,
-    ingredients = {{{"galvanized-panel", 1}, {"water", 10}}}
+    ingredients = {{{"galvanized-panel", 1}, {"water", 10}}, {{"pipe", 1}, {"water", 5}}}
   }
 
   tune_up_data.recipes["linkages"] = {

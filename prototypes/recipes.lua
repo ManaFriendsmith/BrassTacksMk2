@@ -67,7 +67,7 @@ data:extend({
         ingredients = misc.difficulty == 3 and {
             {type="item", name="steel-plate", amount=1},
             {type="item", name="zinc-plate", amount=1},
-            {type="fluid", name="water", amount=50}
+            {type="fluid", name="water", amount=25}
         } or {
             {type="item", name="steel-plate", amount=1},
             {type="item", name="zinc-plate", amount=1}
@@ -331,7 +331,7 @@ if mods["recycler"] then
     else
         data.raw.recipe["galvanized-steel-plate"].allow_productivity = false
     end
-    
+
     data.raw.item["galvanized-steel-plate"].localised_description = {"recipe-description.hint-nonstandard-recycling"}
     data.raw.item["galvanized-steel-plate"].auto_recycle = false
 
@@ -1191,7 +1191,7 @@ data:extend({
         ingredients = {
             {type="item", name="iron-plate", amount=5},
             {type="item", name="zinc-plate", amount=1},
-            {type="fluid", name="water", amount=50},
+            {type="fluid", name="water", amount=25},
         },
         results = {
             {type="fluid", name="depleted-zinc-salts", amount=10},
@@ -1210,7 +1210,7 @@ data:extend({
         ingredients = {
             {type="item", name="iron-stick", amount=5},
             {type="item", name="zinc-plate", amount=1},
-            {type="fluid", name="water", amount=50},
+            {type="fluid", name="water", amount=25},
         },
         results = {
             {type="fluid", name="depleted-zinc-salts", amount=10},
@@ -1229,7 +1229,7 @@ data:extend({
         ingredients = {
             {type="item", name="pipe", amount=5},
             {type="item", name="zinc-plate", amount=1},
-            {type="fluid", name="water", amount=50},
+            {type="fluid", name="water", amount=25},
         },
         results = {
             {type="fluid", name="depleted-zinc-salts", amount=10},
@@ -1616,7 +1616,7 @@ if mods["recycler"] then
     if mods["bztin"] and data.raw.item["tinned-cable"] then
         data.raw.recipe["tinned-cable"].localised_description = {"recipe-description.hint-prodmod-only-organotins"}
         data.raw.recipe["tinned-cable"].auto_recycle = false
-    
+
         data.raw.item["tinned-cable"].localised_description = {"recipe-description.hint-nonstandard-recycling"}
         data.raw.item["tinned-cable"].auto_recycle = false
 

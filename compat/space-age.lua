@@ -200,7 +200,11 @@ if (misc.difficulty == 3) and mods["LasingAroundMk2"] then
     rm.ReplaceIngredientProportional("cardinal-grammeter", "iron-gear-wheel", "complex-joint", mods["BrimStuffMk2"] and 0.1 or 0.2)
 
     rm.AddIngredient("perpendicular-processor", "malleable-logarithmic-casing", 2)
-    rm.ReplaceIngredientProportional("random-number-nullifier", "advanced-circuit", "gyro", 1)
+    if mods["LunarLandings"] then
+        rm.ReplaceIngredientProportional("random-number-nullifier", "processing-unit", "gyro", 3)
+    else
+        rm.AddIngredient("random-number-nullifier", "gyro", 1)
+    end
 end
 
 if misc.difficulty == 3 then

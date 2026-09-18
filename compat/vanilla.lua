@@ -400,7 +400,11 @@ end
 if misc.difficulty == 1 then
     rm.AddIngredient("assembling-machine-3", "bearing", 5)
 else
-    rm.ReplaceIngredientProportional("assembling-machine-1", "iron-gear-wheel", "linkages")
+    if mods["IfNickelMk2"] or misc.difficulty == 2 then
+        rm.ReplaceIngredientProportional("assembling-machine-1", "iron-gear-wheel", "linkages")
+    else
+        rm.AddIngredient("assembling-machine-1", "linkages", 5)
+    end
 
     tm.AddPrerequisite("automation-2", "mechanical-engineering")
     rm.ReplaceIngredientProportional("assembling-machine-2", "iron-gear-wheel", "fast-gearbox", misc.difficulty == 3 and 0.4 or 0.2)

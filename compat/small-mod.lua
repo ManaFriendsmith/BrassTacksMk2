@@ -164,6 +164,6 @@ if mods["scrap-industry"] then
     end
 end
 
-if mods["pf-beacon-rebalance"] then
+if mods["pf-beacon-rework"] then
     rm.ReplaceIngredientProportional("breaker-box", "steel-plate", "galvanized-steel-plate")
 end

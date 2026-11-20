@@ -601,3 +601,29 @@ if misc.difficulty ~= 1 then
     end
 
 end
+
+if mods["tuner-upper"] and settings.startup["tuner-upper-byproducts"].value == "Standardised" then
+    rm.AddProduct("mechanical-scrap-recycling", { type = "item", name = "bearing", amount = 1, independent_probability = 0.01 })
+    rm.AddProduct("metal-scrap-recycling", { type = "item", name = "zinc-plate", amount = 1, independent_probability = 0.05 })
+    tune_up_data.scrap_values["metal-scrap"] = tune_up_data.scrap_values["mechanical-scrap"] + 0.1
+    if misc.difficulty > 1 then
+        rm.AddProduct("mechanical-scrap-recycling", { type = "item", name = "linkages", amount = 1, independent_probability = 0.05 })
+        tune_up_data.scrap_values["mechanical-scrap"] = tune_up_data.scrap_values["mechanical-scrap"] + 0.2
+    else
+        tune_up_data.scrap_values["structural-scrap"] = tune_up_data.scrap_values["structural-scrap"] + 0.1
+    end
+
+    if misc.difficulty == 3 then
+        rm.AddProduct("structural-scrap-recycling", { type = "item", name = "loadbearing-lattice", amount = 1, independent_probability = 0.05 })
+        tune_up_data.scrap_values["structural-scrap"] = tune_up_data.scrap_values["structural-scrap"] + 0.5
+
+        rm.AddProduct("plumbing-scrap-recycling", { type = "item", name = "galvanized-tubing", amount = 1, independent_probability = 0.05 })
+    else
+        rm.AddProduct("structural-scrap-recycling", { type = "item", name = "galvanized-steel-plate", amount = 1, independent_probability = 0.05 })
+        tune_up_data.scrap_values["structural-scrap"] = tune_up_data.scrap_values["structural-scrap"] + 0.4
+    end
+
+    if misc.difficulty > 1 then
+        rm.AddProduct("plumbing-scrap-recycling", { type = "item", name = "pipe-flange", amount = 1, independent_probability = 0.01 })
+    end
+end

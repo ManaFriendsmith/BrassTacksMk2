@@ -12,7 +12,11 @@
         "pf-functions",
         "? space-age",
         "? pf-sa-compat",
-        
+
+        "? AdequateAlternatives",
+        "? tuner-upper",
+        "? pf-beacon-rework",
+
         "? bztin",
         "? bztitanium",
         "? bzzirconium",
@@ -25,4 +29,3 @@
         "? Moshine"
     ]
 }
-  

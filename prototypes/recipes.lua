@@ -160,7 +160,7 @@ if tune_up_data then
     count = 4,
     energy_required = 2,
     result_is_always_fresh = true,
-    ingredients = {{{"zinc-bacteria", 1}, {"philosophers-hormone", 1}, {"growth-serum", 5}}, {{"zinc-bacteria", 1}, {"nutrients", 8}}}
+    ingredients = { { { "zinc-bacteria", 1 }, { "philosophers-hormone", 1 }, { "growth-serum", 5 } }, { { "zinc-bacteria", 1 }, { "nutrients", 8 } } }
   }
 
   tune_up_data.recipes["sphalerite"] = {
@@ -174,147 +174,178 @@ if tune_up_data then
     categories={"purification"},
     count = 10,
     energy_required = 10,
-    ingredients = {{{"zinc-plate", 5}, {"sulfuric-acid", 50}, {"calcite", 1}}, {{"stone", 1}, {"zinc-ore", 5}}}
+    ingredients = {{{"zinc-plate", 5}, {"sulfuric-acid", 50}, {"calcite", 1}}, {{"stone", 1}, {"zinc-ore", 10}}}
   }
 
   tune_up_data.recipes["brass-plate"] = {
     categories={"purification"},
     count = 10,
     energy_required = 10,
-    ingredients = {{{"brass-plate", 5}, {"sulfuric-acid", 50}, {"calcite", 1}}, {{"stone", 1}, {"zinc-ore", 2}, {"copper-ore", 2}}}
+    ingredients = {{{"brass-plate", 5}, {"sulfuric-acid", 50}, {"calcite", 1}}, {{"stone", 1}, {"zinc-ore", 5}, {"copper-ore", 5}}}
   }
 
   tune_up_data.recipes["galvanized-steel-plate"] = {
     categories={"purification"},
     count = 1,
     energy_required = 4,
-    ingredients = {{{"zinc-plate", 2}}}
+    ingredients = {{{"zinc-plate", 2}, {"lubricant", 5}, {"depleted-zinc-salts", 20, "force-byproduct"}}, {{"zinc-plate", 2}, {"lubricant", 5}}}
   }
 
   tune_up_data.recipes["galvanized-rod"] = {
     categories={"purification"},
     count = 10,
     energy_required = 4,
-    ingredients = {{{"zinc-plate", 2}}}
+    ingredients = {{{"zinc-plate", 2}, {"lubricant", 5}, {"depleted-zinc-salts", 20, "force-byproduct"}}}
   }
 
   tune_up_data.recipes["galvanized-panel"] = {
     categories={"purification"},
     count = 5,
     energy_required = 4,
-    ingredients = {{{"zinc-plate", 2}}}
+    ingredients = {{{"zinc-plate", 2}, {"lubricant", 5}, {"depleted-zinc-salts", 20, "force-byproduct"}}}
   }
 
   tune_up_data.recipes["galvanized-tubing"] = {
     categories={"purification"},
     count = 5,
     energy_required = 4,
-    ingredients = {{{"zinc-plate", 2}}}
+    ingredients = {{{"zinc-plate", 2}, {"lubricant", 5}, {"depleted-zinc-salts", 20, "force-byproduct"}}}
   }
 
   tune_up_data.recipes["bearing"] = {
     categories={"tuning-up"},
     count = 3,
-    energy_required = 10,
-    ingredients = {{{"steel-plate", 1}, {"brass-balls", 10}}}
+    energy_required = 6,
+    ingredients = { { { "steel-plate", 1 }, { "brass-balls", 10 } } },
+    scrap_types = { { "metal-scrap", 1 } },
+    scrap_yield = 4
   }
 
   tune_up_data.recipes["brass-balls"] = {
     categories={"tuning-up"},
     count = 6,
     energy_required = 3,
-    ingredients = {{{"brass-balls", 3}, {"lubricant", 10}}}
+    ingredients = { { { "brass-balls", 4 }, { "lubricant", 10 } } },
+    scrap_types = { { "metal-scrap", 1 } },
+    scrap_yield = 1
   }
 
   tune_up_data.recipes["pipe-flange"] = {
     categories={"tuning-up"},
-    count = 1,
+    count = 2,
     energy_required = 2,
-    ingredients = {{{"galvanized-panel", 1}, {"water", 10}}, {{"pipe", 1}, {"water", 5}}}
+    ingredients = {{{"galvanized-panel", 3}, {"water", 25}}, {{"pipe", 2}, {"water", 25}}},
+    scrap_types = { { "metal-scrap", 1 } },
+    scrap_yield = 2
   }
 
   tune_up_data.recipes["linkages"] = {
     categories={"tuning-up"},
     count = 3,
     energy_required = 2,
-    ingredients = {{{"spring", 2}}, {{"brass-plate", 2}}}
+    ingredients = {{{"spring", 2}}, {{"brass-plate", 3}}},
+    scrap_types = { { "mechanical-scrap", 1 } },
+    scrap_yield = 2
   }
 
   tune_up_data.recipes["flywheel"] = {
     categories={"tuning-up"},
-    count = 50,
-    energy_required = 100,
-    ingredients = {{{"zinc-plate", 75}}, {{"uranium-238", 1}}}
+    count = 30,
+    energy_required = 30,
+    ingredients = { { { "uranium-238", 1 } } },
+    scrap_types = { { "metal-scrap", 1 } },
+    scrap_yield = 8
   }
 
   tune_up_data.recipes["hardened-hull"] = {
     categories={"tuning-up"},
     count = mods["space-age"] and 5 or 1,
     energy_required = mods["space-age"] and 10 or 2,
-    ingredients = {{{"invar-plate", 5}, {"tungsten-plate", 1}}, {{"galvanized-panel", 15}, {"tungsten-plate", 1}}, {{"galvanized-panel", 5}}}
+    ingredients = { { { "invar-plate", 5 }, { "tungsten-plate", 1 } }, { { "galvanized-panel", 15 }, { "tungsten-plate", 1 } }, { { "galvanized-steel-plate", 5 }, { "tungsten-plate", 1 } }, { { "galvanized-panel", 5 } } },
+    scrap_types = { { "volcanic-scrap", 1 }, { "metal-scrap", 2 }, { "structural-scrap", 4 } },
+    scrap_limit = 2,
+    scrap_yield = mods["space-age"] and 20 or 4
   }
 
   tune_up_data.recipes["fast-gearbox"] = {
     categories={"tuning-up"},
     count = 1,
     energy_required = 5,
-    ingredients = {{{"bearing", 2}, {"lubricant", 10}}}
+    ingredients = { { { "bearing", 2 }, { "lubricant", 10 } } },
+    scrap_types = { { "metal-scrap", 3 }, {"mechanical-scrap", 1} },
+    scrap_yield = 6
   }
 
   tune_up_data.recipes["express-gearbox"] = {
     categories={"tuning-up"},
-    count = 1,
-    energy_required = 5,
-    ingredients = {{{"fast-gearbox", 1}, {"electric-motor", 2}, {"lubricant", 10}}, {{"fast-gearbox", 1}, {"electronic-circuit", 2}, {"lubricant", 10}}}
+    count = (mods["space-age"] and misc.difficulty == 3) and 5 or 1,
+    energy_required = (mods["space-age"] and misc.difficulty == 3) and 10 or 2,
+    ingredients = { { { "spurving-bearing", 1 }, { "lubricant", 50 } }, { { "fast-gearbox", 1 }, { "electric-motor", 2 }, { "lubricant", 10 } }, { { "fast-gearbox", 1 }, { "semiboloid-stator", 2 }, { "lubricant", 10 } }, { { "fast-gearbox", 1 }, { "electronic-circuit", 2 }, { "lubricant", 10 } } },
+    scrap_types = { { "mechanical-scrap", 1 } },
+    scrap_yield = (mods["space-age"] and misc.difficulty == 3) and 32 or 16
   }
 
   tune_up_data.recipes["gyro"] = {
     categories={"tuning-up"},
     count = 2,
     energy_required = 10,
-    ingredients = {{{"laser", 1}}, {{"advanced-circuit", 3}}}
+    ingredients = { { { "laser", 1 } }, { { "advanced-circuit", 3 } } },
+    scrap_types = { { "robotic-scrap", 1 } },
+    scrap_yield = 14
   }
 
   tune_up_data.recipes["complex-joint"] = {
     categories={"tuning-up"},
     count = 3,
     energy_required = 10,
-    ingredients = {{{"differential-girdlespring", 1}}, {{"motorized-arm", 1}, {"linkages", 2}}, {{"low-density-structure", 1}, {"linkages", 3}}}
+    ingredients = { { { "differential-girdlespring", 2 } }, { { "motorized-arm", 2 }, { "linkages", 5 } }, { { "stepper-motor", 4 }, { "linkages", 9 } }, { { "fast-inserter", 2 }, { "linkages", 6 } } },
+    scrap_types = { { "mechanical-scrap", 1 } },
+    scrap_yield = 15
   }
 
   tune_up_data.recipes["electroplating-machine"] = {
     categories={"tuning-up"},
     count = 1,
     energy_required = 3,
-    ingredients = {{{"advanced-circuit", 2}, {"tinned-cable", 30}}, {{"advanced-circuit", 5}}}
+    ingredients = { { { "advanced-circuit", 2 }, { "tinned-cable", 30 } }, { { "advanced-circuit", 5 } } },
+    scrap_types = { { "electrical-scrap", 1 } },
+    scrap_yield = 10
   }
 
   tune_up_data.recipes["advanced-electroplating-machine"] = {
     categories={"tuning-up"},
     count = 1,
     energy_required = 3,
-    ingredients = {{{"electroplating-machine", 1}, {"holmium-plate", 15}}, {{"electroplating-machine", 1}, {"processing-unit", 1}}}
+    ingredients = { { { "electroplating-machine", 1 }, { "holmium-plate", 15 } }, { { "electroplating-machine", 1 }, { "processing-unit", 1 } } },
+    scrap_types = { { "superconducting-scrap", 2 }, { "electronic-scrap", 1 } },
+    scrap_yield = 25
   }
 
   tune_up_data.recipes["loadbearing-lattice"] = {
     categories={"tuning-up"},
-    count = 10,
-    energy_required = 30,
-    ingredients = {{{"low-density-structure", 1}}}
+    count = 6,
+    energy_required = 15,
+    ingredients = { { { "low-density-structure", 1 } } },
+    scrap_types = { { "structural-scrap", 1 } },
+    scrap_yield = 20
   }
 
   tune_up_data.recipes["malleable-logarithmic-casing"] = {
     categories={"tuning-up"},
     count = 1,
-    energy_required = 1,
-    ingredients = {{{"plastic-bar", 1}}}
+    energy_required = 0.5,
+    ingredients = { { { "plastic-bar", mods["space-age"] and 3 or 2 } } },
+    scrap_types = { { "metal-scrap", 1 } },
+    scrap_yield = 1
   }
 
   tune_up_data.recipes["spurving-bearing"] = {
     categories={"tuning-up"},
     count = 1,
     energy_required = 5,
-    ingredients = {{{"tungsten-plate", 2}, {"brass-plate", 3}}}
+    ingredients = { { { "tungsten-plate", 2 }, { "brass-plate", 3 }, {"brass-balls", 2, "byproduct"} } },
+    scrap_types = { { "volcanic-scrap", 2 }, { "metal-scrap", 1 } },
+    scrap_yield = 8
   }
 end
 

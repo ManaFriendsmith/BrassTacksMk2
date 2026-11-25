@@ -167,3 +167,70 @@ end
 if mods["pf-beacon-rework"] then
     rm.ReplaceIngredientProportional("breaker-box", "steel-plate", "galvanized-steel-plate")
 end
+
+if mods["AdequateAlternatives"] then
+    if mods["space-age"] and misc.difficulty < 3 then
+        rm.RemoveIngredient("copper-magazine", "copper-plate", 1) -- this is a boon in space platform energy (brass smelting is faster) at minor complexity cost
+    end
+    rm.AddIngredient("copper-magazine", "brass-plate", 1)
+    rm.ReplaceIngredientProportional("difference-engine", "copper-plate", "brass-plate", 1)
+    data.raw.recipe["difference-engine"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/iron-gear-wheel.png")
+
+    data.raw.recipe["mechanical-module"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/iron-gear-wheel.png")
+
+    data.raw.recipe["oil-cut-gear"].icons[1].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/iron-gear-wheel.png")
+    rm.MultiplyRecipe("oil-cut-gear", 2)
+    rm.ReplaceIngredientProportional("oil-cut-gear", "steel-plate", "brass-plate", 4, 1)
+
+    rm.AddIngredient("asteroid-uranium-sorting", "brass-asteroid-chunk", 1)
+
+    rm.AddIngredient("supermotor", "bearing", 1)
+
+    rm.ReplaceIngredientProportional("precision-multiregulator", "iron-gear-wheel", "linkages")
+
+    if misc.difficulty > 1 then
+        if not mods["BrimStuffMk2"] then
+            if mods["space-age"] or not mods["LunarLandings"] then
+                rm.AddIngredient("grenade-rocket-propellant", "pipe-flange", 1)
+            end
+        end
+
+        rm.ReplaceIngredientProportional("linkage-inserter", "iron-stick", "linkages", 0.5, 2)
+        data.raw.recipe["linkage-inserter"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/linkages.png")
+
+        rm.ReplaceIngredientProportional("long-linkage-inserter", "iron-stick", "linkages", 0.5, 2)
+        data.raw.recipe["long-linkage-inserter"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/linkages.png")
+    end
+
+    if misc.difficulty == 3 then
+        if mods["IfNickelMk2"] then
+            rm.AddIngredient("hand-assembler", "galvanized-tubing", 4)
+        end
+
+        rm.ReplaceIngredientProportional("yumako-battery", "iron-stick", "galvanized-rod")
+
+        if not mods["IfNickelMk2"] then
+            rm.AddIngredient("module-casing", "galvanized-panel", 2)
+
+            rm.AddIngredient("coke-module", "plastic-bar", 3)
+            rm.AddIngredient("hippie-module", "copper-plate", 3)
+            rm.AddIngredient("mechanical-module", "brass-plate", 3)
+            rm.AddIngredient("quantity-module", "malleable-logarithmic-casing", 1)
+        end
+
+        rm.AddIngredient("scientific-logistic-robot", "logistic-science-pack", 2)
+        rm.AddIngredient("scientific-construction-robot", "automation-science-pack", 2)
+    else
+        rm.AddIngredient("scientific-logistic-robot", "logistic-science-pack", 1)
+        rm.AddIngredient("scientific-construction-robot", "automation-science-pack", 1)
+    end
+
+    if mods["IfNickelMk2"] then
+        if misc.difficulty == 3 then
+            rm.ReplaceIngredientProportional("precision-arm", "iron-gear-wheel", "linkages", 1)
+        else
+            rm.ReplaceIngredientProportional("precision-arm", "iron-stick", "linkages", 0.5)
+        end
+    end
+
+end

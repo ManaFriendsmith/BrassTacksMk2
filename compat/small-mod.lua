@@ -178,15 +178,27 @@ if mods["AdequateAlternatives"] then
 
     data.raw.recipe["mechanical-module"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/iron-gear-wheel.png")
 
+    data.raw.recipe["steampunk-gear"].icons[1].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/iron-gear-wheel.png")
+
     data.raw.recipe["oil-cut-gear"].icons[1].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/iron-gear-wheel.png")
     rm.MultiplyRecipe("oil-cut-gear", 2)
-    rm.ReplaceIngredientProportional("oil-cut-gear", "steel-plate", "brass-plate", 4, 1)
+    rm.ReplaceIngredientProportional("oil-cut-gear", "steel-plate", "brass-plate", mods["space-age"] and 4 or 5, 1)
 
     rm.AddIngredient("asteroid-uranium-sorting", "brass-asteroid-chunk", 1)
 
     rm.AddIngredient("supermotor", "bearing", 1)
 
     rm.ReplaceIngredientProportional("precision-multiregulator", "iron-gear-wheel", "linkages")
+
+    if mods["IfNickelMk2"] then
+        if misc.difficulty == 1 then
+            data.raw.recipe["ferrous-wheel"].icons[1].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics",
+                "icons/iron-gear-wheel.png")
+            data.raw.recipe["ferrous-wheel"].energy_required = 1.5
+            rm.AddIngredient("ferrous-wheel", "brass-plate", 2)
+            rm.AddProduct("ferrous-wheel", "iron-gear-wheel", 1)
+        end
+    end
 
     if misc.difficulty > 1 then
         if not mods["BrimStuffMk2"] then
@@ -199,7 +211,10 @@ if mods["AdequateAlternatives"] then
         data.raw.recipe["linkage-inserter"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/linkages.png")
 
         rm.ReplaceIngredientProportional("long-linkage-inserter", "iron-stick", "linkages", 0.5, 2)
-        data.raw.recipe["long-linkage-inserter"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/linkages.png")
+        data.raw.recipe["long-linkage-inserter"].icons[2].icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics",
+            "icons/linkages.png")
+        rm.ReplaceIngredientProportional("stirling-engine", "iron-stick", "linkages", 1)
+        rm.ReplaceIngredientProportional("stirling-engine", "iron-gear-wheel", "flywheel", mods["BrimStuffMk2"] and 1 or 0.5)
     end
 
     if misc.difficulty == 3 then
@@ -231,6 +246,17 @@ if mods["AdequateAlternatives"] then
         else
             rm.ReplaceIngredientProportional("precision-arm", "iron-stick", "linkages", 0.5)
         end
+    end
+
+    if misc.difficulty == 3 and not mods["IfNickelMk2"] then
+        rm.AddProduct("actual-automation-science", "automation-science-pack", 2)
+        data.raw.recipe["actual-automation-science"].energy_required = data.raw.recipe["actual-automation-science"].energy_required + 10
+    end
+
+    if misc.difficulty == 3 then
+        rm.AddProduct("bot-sacrifice", "repair-pack", 2)
+    elseif misc.difficulty == 2 then
+        rm.AddProduct("bot-sacrifice", "repair-pack", 1)
     end
 
 end

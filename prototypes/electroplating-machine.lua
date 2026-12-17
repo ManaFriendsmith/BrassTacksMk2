@@ -16,6 +16,16 @@ electroplater_pipes.south =
     scale = 0.5
 }
 
+electroplater_pipes.north =
+{
+    filename = "__BrassTacksMk2__/graphics/entity/pipe-connector-north-yellow.png",
+    priority = "extra-high",
+    width = 71,
+    height = 38,
+    shift = util.by_pixel(2.5, 13),
+    scale = 0.5
+}
+
 local electroplater = {
     type = "assembling-machine",
     name = "electroplating-machine",
@@ -217,6 +227,9 @@ electroplater2.module_slots = mods["space-age"] and 5 or 4
 electroplater2.icons_positioning = { { inventory_index = defines.inventory.crafter_modules, max_icons_per_row = mods["space-age"] and 5 or 4 } }
 electroplater2.effect_receiver = { base_effect = { productivity = mods["space-age"] and 0.75 or 0.5 } }
 electroplater2.energy_source.emissions_per_minute = nil
+
+electroplater2.fluid_boxes[1].pipe_picture.north.filename = "__BrassTacksMk2__/graphics/entity/pipe-connector-north-blue.png"
+electroplater2.fluid_boxes[2].pipe_picture.north.filename = "__BrassTacksMk2__/graphics/entity/pipe-connector-north-blue.png"
 
 local e_corpse = {
     type = "corpse",

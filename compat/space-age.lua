@@ -127,7 +127,6 @@ end
 --GLEBA
 tm.AddUnlock("yumako", "zinc-bacteria")
 
---visually the foundry has a bunch of belt-like structures in its design. Belts are also a foundry specialty so they're on theme.
 if misc.difficulty == 3 then
     rm.ReplaceIngredientProportional("agricultural-tower", "steel-plate", "galvanized-steel-plate", 1, 5)
     rm.ReplaceIngredientProportional("agricultural-tower", "steel-plate", "loadbearing-lattice")

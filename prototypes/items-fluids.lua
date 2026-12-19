@@ -327,7 +327,7 @@ data:extend({
         name = "express-gearbox",
         icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/express-gearbox.png"),
         subgroup = "intermediate-product",
-        order = "c[advanced-intermediates]-1d",
+        order = "c[advanced-intermediates]-1ca",
         inventory_move_sound = item_sounds.metal_large_inventory_move,
         pick_sound = item_sounds.metal_large_inventory_pickup,
         drop_sound = item_sounds.metal_large_inventory_move,

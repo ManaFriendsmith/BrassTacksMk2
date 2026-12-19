@@ -246,11 +246,25 @@ if mods["AdequateAlternatives"] then
         else
             rm.ReplaceIngredientProportional("precision-arm", "iron-stick", "linkages", 0.5)
         end
+
+        if misc.difficulty > 1 then
+            rm.RemoveIngredient("quadcopter-robot-frame", "advanced-circuit", 99999)
+            rm.AddIngredient("quadcopter-robot-frame", "gyro", 1)
+
+            if not data.raw.item["tracker"] then
+                rm.RemoveIngredient("frying-robot-flame", "electronic-circuit", 99999)
+                rm.AddIngredient("frying-robot-flame", "gyro", 2)
+            end
+        end
     end
 
     if misc.difficulty == 3 and not mods["IfNickelMk2"] then
         rm.AddProduct("actual-automation-science", "automation-science-pack", 2)
         data.raw.recipe["actual-automation-science"].energy_required = data.raw.recipe["actual-automation-science"].energy_required + 10
+    end
+
+    if misc.difficulty == 3 and mods["ThemTharHillsMk2"] then
+        rm.AddIngredient("calibrated-motor", "malleable-logarithmic-casing", 2)
     end
 
     if misc.difficulty == 3 then

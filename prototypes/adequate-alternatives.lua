@@ -2,6 +2,14 @@ local rm = require("__pf-functions__/recipe-manipulation")
 local tm = require("__pf-functions__/technology-manipulation")
 local misc = require("__pf-functions__/misc")
 
+local function localised_technology_name(tech)
+    local proto = data.raw.technology[tech]
+    if proto.localised_name then
+        return proto.localised_name
+    end
+    return { "?", {"technology-name." .. tech}, {"", {"technology-name." .. string.sub(tech, 1, #tech - 2)}, " ", string.sub(tech, -1)} }
+end
+
 data.raw["mod-data"]["adequate-alternatives-techs"].data["friction-reduction"] = {name="friction-reduction", weight=8, vulcanus=5}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["turbo-gears"] = {name="turbo-gears", weight=10, vulcanus=5}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["coated-steel-plate"] = {name="coated-steel-plate", weight=10, vulcanus=5}
@@ -32,7 +40,7 @@ data:extend({
         energy_required = 1,
         auto_recycle=false,
         ingredients = {
-            { type = "item", name = "brass-balls", amount = 1 }
+            { type = "item", name = "brass-balls", amount = 2 }
         },
         results = {
             {type="fluid", name="lubricant", amount=10}
@@ -215,9 +223,104 @@ data:extend({
     }
 })
 
+if mods["ThemTharHillsMk2"] then
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["gilded-bearing"] = { name = "gilded-bearing", weight = 10, vulcanus = 5 }
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["buffoons-brass"] = { name = "buffoons-brass", weight = 10, vulcanus = 10 }
+
+    data:extend({
+        {
+            type = "recipe",
+            name = "gilded-bearing",
+            icons = {
+                {
+                    icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/bearing.png"),
+                    icon_size = 64
+                },
+                {
+                    icon = "__ThemTharHillsMk2__/graphics/icons/gold-plate.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = { 8, -8 }
+                }
+            },
+            categories = { "crafting-with-fluid" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 4,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "gold-plate",       amount = 2 },
+                { type = "item", name = "brass-plate",       amount = 1 },
+                { type = "fluid", name = "lubricant", amount = 10 }
+            },
+            results = {
+                { type = "item", name = "bearing", amount = 1 }
+            },
+            lasermill_dlc = { helium = -1, unlock = "gilded-bearing" },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "gilded-bearing",
+            icon = "__base__/graphics/technology/lubricant.png",
+            icon_size = 256,
+            prerequisites = { "lubricant" },
+            unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
+            effects = {
+                { type = "unlock-recipe", recipe = "gilded-bearing" }
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "buffoons-brass",
+            icons = {
+                {
+                    icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/brass-precursor.png"),
+                    icon_size = 64
+                },
+                {
+                    icon = "__ThemTharHillsMk2__/graphics/icons/gold-plate.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = { 8, -8 }
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "gold-plate",       amount = 1 },
+                { type = "item", name = "zinc-plate",       amount = 2 }
+            },
+            results = {
+                { type = "item", name = "brass-precursor", amount = 4 }
+            }
+        },
+        {
+            type = "technology",
+            name = "buffoons-brass",
+            icon = "__ThemTharHillsMk2__/graphics/technology/gold-processing.png",
+            icon_size = 256,
+            prerequisites = { "gold-processing" },
+            unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
+            effects = {
+                { type = "unlock-recipe", recipe = "buffoons-brass" }
+            },
+            enabled = false
+        },
+    })
+end
+
 if misc.difficulty > 1 then
     if mods["IfNickelMk2"] then
         data.raw["mod-data"]["adequate-alternatives-techs"].data["fake-battery"] = { name = "fake-battery", weight = 10, vulcanus = 5, fulgora = 10 }
+        data.raw["mod-data"]["adequate-alternatives-techs"].data["magnetic-bearing"] = { name = "magnetic-bearing", weight = 10, fulgora = 10 }
 
         data:extend({
             {
@@ -254,12 +357,56 @@ if misc.difficulty > 1 then
             {
                 type = "technology",
                 name = "fake-battery",
-                icon = "__base__/graphics/technology/steel-processing.png",
+                icon = "__base__/graphics/technology/battery.png",
                 icon_size = 256,
                 prerequisites = { "battery" },
                 unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
                 effects = {
                     { type = "unlock-recipe", recipe = "fake-battery" }
+                },
+                enabled = false
+            },
+
+            {
+                type = "recipe",
+                name = "magnetic-bearing",
+                icons = {
+                    {
+                        icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/bearing.png"),
+                        icon_size = 64
+                    },
+                    {
+                        icon = "__IfNickelMk2__/graphics/icons/electromagnetic-coil.png",
+                        icon_size = 64,
+                        scale = 0.25,
+                        shift = { 8, -8 }
+                    }
+                },
+                categories = { "crafting" },
+                enabled = false,
+                allow_as_intermediate = false,
+                allow_decomposition = false,
+                energy_required = 10,
+                auto_recycle = false,
+                ingredients = {
+                    { type = "item", name = "flywheel",       amount = 1 },
+                    { type = "item", name = "electromagnetic-coil", amount = 4 }
+                },
+                results = {
+                    { type = "item", name = "bearing", amount = 2 }
+                },
+                lasermill_dlc = { helium = -1, unlock = "magnetic-bearing" },
+                allow_productivity = true
+            },
+            {
+                type = "technology",
+                name = "magnetic-bearing",
+                icon = "__base__/graphics/technology/electronics.png",
+                icon_size = 256,
+                prerequisites = { "lubricant" },
+                unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
+                effects = {
+                    { type = "unlock-recipe", recipe = "magnetic-bearing" }
                 },
                 enabled = false
             },
@@ -338,7 +485,7 @@ if misc.difficulty > 1 then
                     enabled = false,
                     allow_as_intermediate = false,
                     allow_decomposition = false,
-                    energy_required = 3,
+                    energy_required = 10,
                     auto_recycle = false,
                     ingredients = {
                         { type = "item", name = (misc.difficulty == 3) and "malleable-logarithmic-casing" or "iron-plate", amount = (misc.difficulty == 3) and 2 or 4 },
@@ -418,9 +565,12 @@ if misc.difficulty > 1 then
     end
 
     data.raw["mod-data"]["adequate-alternatives-techs"].data["three-ring-gyro"] = {name="three-ring-gyro", weight=5, fulgora=10}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["motorized-joint"] = {name="motorized-joint", weight=10, fulgora=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["stabilized-assembler"] = {name="stabilized-assembler", weight=5, vulcanus=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["rotary-linkages"] = {name="rotary-linkages", weight=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["armored-turret"] = {name="armored-turret", weight=5, early=5, vulcanus=5, combat=5}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["fake-gearbox"] = {name="fake-gearbox", weight=5, fulgora=10}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["high-density-structure"] = {name="high-density-structure", weight=5, vulcanus=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["advanced-inserter"] = {name="advanced-inserter", weight=10, early=5, gleba=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["vehicle-repurposing"] = {name="vehicle-repurposing", weight=10, early=5, gleba=5}
 
@@ -467,6 +617,52 @@ if misc.difficulty > 1 then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="three-ring-gyro"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "motorized-joint",
+            icons = {
+                {
+                    icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/complex-joint.png"),
+                    icon_size = 64
+                },
+                {
+                    icon = "__base__/graphics/icons/fast-inserter.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 5,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "fast-inserter", amount = mods["IfNickel"] and 1 or 2 },
+                { type = "item", name = "advanced-circuit", amount = 1 },
+                { type = "item", name = "linkages", amount = misc.difficulty == 3 and (mods["IfNickel"] and 8 or 4) or (mods["IfNickel"] and 4 or 2) },
+                { type = "item", name = "bearing", amount = 1 }
+            },
+            results = {
+                {type="item", name="complex-joint", amount=1}
+            },
+            lasermill_dlc = { helium = -1, unlock = "motorized-joint" },
+            allow_productivity=true
+        },
+        {
+            type = "technology",
+            name = "motorized-joint",
+            icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "technology/mechanical-engineering-2.png"),
+            icon_size = 256,
+            prerequisites = {"electric-engine"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="motorized-joint"}
             },
             enabled = false
         },
@@ -604,6 +800,93 @@ if misc.difficulty > 1 then
 
         {
             type = "recipe",
+            name = "fake-gearbox",
+            icons = {
+                {
+                    icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/fast-gearbox.png"),
+                    icon_size = 64
+                },
+                {
+                    icon = "__base__/graphics/icons/electric-engine-unit.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = mods["IfNickelMk2"] and 2 or 1,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "electric-engine-unit", amount = 1 },
+                { type = "item", name = "repair-pack", amount = mods["IfNickelMk2"] and 2 or 1 }
+            },
+            results = {
+                {type="item", name="fast-gearbox", amount=mods["IfNickelMk2"] and 2 or 1}
+            }
+        },
+        {
+            type = "technology",
+            name = "fake-gearbox",
+            icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "technology/mechanical-engineering.png"),
+            icon_size = 256,
+            prerequisites = {"steel-processing"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="fake-gearbox"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "high-density-structure",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/low-density-structure.png",
+                    icon_size = 64
+                },
+                {
+                    icon = misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/hardened-hull.png"),
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 20,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "hardened-hull", amount = 5 },
+                { type = "item", name = (misc.difficulty == 3) and "loadbearing-lattice" or "zinc-plate", amount = (misc.difficulty == 3) and 2 or 10 }
+            },
+            results = {
+                {type="item", name="low-density-structure", amount=1}
+            },
+            allow_productivity = true,
+            lasermill_vanilla = {helium=-1, unlock="high-density-structure"},
+            lasermill_dlc = {helium=-1, unlock="high-density-structure"}
+        },
+        {
+            type = "technology",
+            name = "high-density-structure",
+            icon = "__base__/graphics/technology/low-density-structure.png",
+            icon_size = 256,
+            prerequisites = {"low-density-structure"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="high-density-structure"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
             name = "advanced-inserter",
             icons = {
                 {
@@ -730,6 +1013,7 @@ if misc.difficulty == 3 then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["liquidbearing-lattice"] = {name="liquidbearing-lattice", weight=10, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["plastic-logarithmic-casing"] = {name="plastic-logarithmic-casing", weight=10, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["open-gearbox"] = {name="open-gearbox", weight=10, vulcanus=5}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["galvanized-pipe"] = {name="galvanized-pipe", weight=5, gleba=5, fulgora=8}
 
     data:extend({
         {
@@ -955,6 +1239,49 @@ if misc.difficulty == 3 then
             },
             enabled = false
         },
+
+        {
+            type = "recipe",
+            name = "galvanized-pipe",
+            icons = {
+                {
+                    icon = "__BrassTacksMk2__/graphics/vector/icons/galvanized-tubing.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__BrassTacksMk2__/graphics/vector/icons/galvanized-panel.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "pipe-flange", amount = 1 },
+                { type = "item", name = "galvanized-panel", amount = 5 }
+            },
+            results = {
+                {type="item", name="galvanized-tubing", amount=5}
+            },
+            lasermill_dlc = { helium = -1, unlock = "galvanized-pipe" },
+        },
+        {
+            type = "technology",
+            name = "galvanized-pipe",
+            icon = "__base__/graphics/technology/fluid-handling.png",
+            icon_size = 256,
+            prerequisites = {"electroplating"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="galvanized-pipe"}
+            },
+            enabled = false
+        },
     })
 
     tm.AddUnlock("coated-steel-plate", "coated-iron-plate")
@@ -968,10 +1295,58 @@ if mods["space-age"] then
 
     rm.AddRecipeCategory("triangulator", "electromagnetics")
 
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["sulfur-crystallization"] = { name = "sulfur-crystallization", weight = 2, vulcanus = 15 }
     data.raw["mod-data"]["adequate-alternatives-techs"].data["electrolytic-cell"] = { name = "electrolytic-cell", weight = 5, fulgora = 10 }
     data.raw["mod-data"]["adequate-alternatives-techs"].data["galvaniculture"] = { name = "galvaniculture", weight = 5, gleba = 10 }
 
+    tm.AddUnlock("low-density-structure-productivity", {type="change-recipe-productivity", recipe="high-density-structure", change=0.1, hidden=true})
+    tm.AddUnlock("high-density-structure", {type="nothing", icon="__AdequateAlternatives__/graphics/icons/productivity-up.png", icon_size = 64, effect_description = {"adequate-alternatives-still-gets-productivity", {"recipe-name.high-density-structure"}, localised_technology_name("low-density-structure-productivity")}})
+
     data:extend({
+        {
+            type = "recipe",
+            name = "sulfur-crystallization",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/sulfur.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__BrassTacksMk2__/graphics/icons/sphalerite.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = { 8, -8 }
+                }
+            },
+            categories = { "metallurgy" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 2,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "sphalerite",       amount = 3 }
+            },
+            results = {
+                { type = "item", name = "sulfur", amount = 2 },
+                { type = "item", name = "stone", amount = 1 }
+            },
+            main_product = "sulfur",
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "sulfur-crystallization",
+            icon = "__base__/graphics/technology/sulfur-processing.png",
+            icon_size = 256,
+            prerequisites = { "foundry" },
+            unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
+            effects = {
+                { type = "unlock-recipe", recipe = "sulfur-crystallization" }
+            },
+            enabled = false
+        },
+
         {
             type = "recipe",
             name = "zinc-biosmelting",
